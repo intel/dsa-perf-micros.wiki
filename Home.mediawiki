@@ -1,4 +1,4 @@
-'''DSA/IAX perfmon support
+'''DSA Perf Micros
 '''
 
 
