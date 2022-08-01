@@ -10,7 +10,7 @@ The perfmon support is designed to be used with the kernel's userspace 'perf' to
 CONFIG_INTEL_IDXD_PERFMON should be enabled in addition to the options needed to enable the DSA driver and SVM support.
 
 <code>
- CONFIG_IRQ_REMAP=y<br/>
+ CONFIG_IRQ_REMAP=y
  CONFIG_INTEL_IOMMU=y
  CONFIG_INTEL_IOMMU_SVM=y
  CONFIG_PCI_ATS=y
@@ -20,4 +20,18 @@ CONFIG_INTEL_IDXD_PERFMON should be enabled in addition to the options needed to
  CONFIG_INTEL_IDXD_SVM=y
  CONFIG_DMA_ENGINE=m
  CONFIG_DMATEST=m
+</code>
+
+Once a DSA Shared WQ is enabled as described in https://github.com/intel/dsa-perf-micros/blob/main/doc/sample_command_lines.rst, The command 
+
+<code>
+ perf stat -e dsa0/event=0x8,event_category=0x3/ -a ./src/dsa_perf_micros -n1 -w1 -i0
+</code>
+
+show the output below, since the command line above executed a single descriptor.
+
+<code>
+Performance counter stats for 'system wide':
+
+                 1      dsa0/event=0x8,event_category=0x3/
 </code>
