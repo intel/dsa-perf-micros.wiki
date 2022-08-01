@@ -18,7 +18,6 @@ CONFIG_INTEL_IDXD_PERFMON should be enabled in addition to the options needed to
  CONFIG_PCI_PASID=y
  CONFIG_INTEL_IDXD=m
  CONFIG_INTEL_IDXD_SVM=y
- '''CONFIG_INTEL_IDXD_PERFMON=y'''
  CONFIG_DMA_ENGINE=m
  CONFIG_DMATEST=m
 </code>
