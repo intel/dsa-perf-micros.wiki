@@ -22,7 +22,8 @@ CONFIG_INTEL_IDXD_PERFMON should be enabled in addition to the options needed to
  CONFIG_DMATEST=m
 </code>
 
-Once a DSA Shared WQ is enabled as described in https://github.com/intel/dsa-perf-micros/blob/main/doc/sample_command_lines.rst, The command 
+Once a DSA Shared WQ is enabled as described in https://github.com/intel/dsa-perf-micros/blob/main/doc/sample_command_lines.rst, 
+The command 
 
 <code>
  perf stat -e dsa0/event=0x8,event_category=0x3/ -a ./src/dsa_perf_micros -n1 -w1 -i0
