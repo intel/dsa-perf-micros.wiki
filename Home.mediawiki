@@ -1,5 +1,24 @@
-'''DSA Perf Micros
+'''DSA/IAX perfmon support
 '''
 
+The IDXD Linux driver supports 'perfmon' counters as described in the DSA/IAX specs.
 
+The perfmon support is designed to be used with the kernel's userspace 'perf' tool.
 
+== '''Setup''' ==
+
+CONFIG_INTEL_IDXD_PERFMON should be enabled in addition to the options needed to enable the DSA driver and SVM support.
+
+<code>
+ CONFIG_IRQ_REMAP=y
+ CONFIG_INTEL_IOMMU=y
+ CONFIG_INTEL_IOMMU_SVM=y
+ CONFIG_PCI_ATS=y
+ CONFIG_PCI_PRI=y
+ CONFIG_PCI_PASID=y
+ CONFIG_INTEL_IDXD=m
+ CONFIG_INTEL_IDXD_SVM=y
+ '''CONFIG_INTEL_IDXD_PERFMON=y'''
+ CONFIG_DMA_ENGINE=m
+ CONFIG_DMATEST=m
+</code>
