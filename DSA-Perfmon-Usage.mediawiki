@@ -10,9 +10,7 @@ The perfmon support is designed to be used with the kernel's userspace 'perf' to
 CONFIG_INTEL_IDXD_PERFMON should be enabled in addition to the options needed to enable the DSA driver and SVM support.
 
 <code>
- CONFIG_IRQ_REMAP=y
-</code>
-<code>
+ CONFIG_IRQ_REMAP=y<br/>
  CONFIG_INTEL_IOMMU=y
  CONFIG_INTEL_IOMMU_SVM=y
  CONFIG_PCI_ATS=y
