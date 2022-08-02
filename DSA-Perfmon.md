@@ -1,4 +1,4 @@
-# DSA Perfmon Support
+# DSA Perfmon
 
 The IDXD Linux driver supports 'perfmon' counters as described in the DSA spec.
 
