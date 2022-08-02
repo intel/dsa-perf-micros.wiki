@@ -25,7 +25,7 @@ CONFIG_INTEL_IDXD_PERFMON should be enabled in addition to the options needed to
 Enable a shared WQ as described in https://github.com/intel/dsa-perf-micros/blob/main/doc/sample_command_lines.rst and execute the command line below
 
 <code>
- perf stat -e dsa0/event=0x8,event_category=0x3/ -a ./src/dsa_perf_micros -n1 -w1 -i0
+ perf stat -e dsa0/event=0x8,event_category=0x3/ -a ./src/dsa_perf_micros -n1 -K[1]@dsa0,1 -i0
 </code>
 
 Since the command line above executed a single descriptor, the output of perf is as below
@@ -36,12 +36,40 @@ Performance counter stats for 'system wide':
                  1      dsa0/event=0x8,event_category=0x3/
 </code>
 
-== '''Operations/Sec Measurement''' ==
+==''Enqueue Retries''==
+SWQ descriptor writes use the ENQCMD instruction, a retry response can be returned if the WQ is full or the number of descriptors in the WQ reaches the WQ threshold. The command below can be run in separate terminal while the application is running, and will print the number of enqueue retries/sec.
+
+<code>
+ perf stat -e dsa0/event=0x2,event_category=0x0/ -I 1000
+</code>
+
+
+== ''Read/Write Bandwidth'' ==
+With a shared WQ configured as mentioned below, run the command below
+
+<code>
+./src/dsa_perf_micros -jcf -i-1 - -K0-3@dsa0,0 -s4k -n32 -o3
+</code>
+
+In another terminal run the command below
+
+<code>
+perf stat -e dsa0/event=0x1,event_category=0x1/,dsa0/event=0x1,event_category=0x1/ -I 1000
+</code>
+
+You should output similar to below.
+
+<code>
+     1.001032947        962,916,304      dsa0/event=0x1,event_category=0x1/
+     1.001032947        962,916,837      dsa0/event=0x1,event_category=0x1/
+</code>
+
+== '''Operations/Sec''' ==
 
 With a shared WQ configured as mentioned below, run the command below
 
 <code>
-./src/dsa_perf_micros -jcf -i-1 -w1 -k0-1 -s4k -n32
+./src/dsa_perf_micros -jcf -i-1 -w1 -k0-3 -s4k -n32 -o3
 </code>
 
 In another terminal run the command below
@@ -50,7 +78,7 @@ In another terminal run the command below
 perf stat -e dsa0/event=0x8,event_category=0x3/ -I 1000
 </code>
 
-The expected out is as below and corresponds to a memory copy bandwidth of 30 GB/s
+The expected output is as below and corresponds to a memory copy bandwidth of 30 GB/s when 4 cores are submitting memmove transfers each of size 4K, with a maximum of 32 transfers outstanding per core at any given time (7.5M x 4K = 30GB/s)
 
 <code>
 #           time             counts unit events
