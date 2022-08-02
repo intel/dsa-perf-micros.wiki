@@ -20,7 +20,11 @@ CONFIG_INTEL_IDXD_PERFMON should be enabled in addition to the options needed to
 ``CONFIG_DMA_ENGINE=m``  
 ``CONFIG_DMATEST=m``  
 
-Enable a shared WQ as described in https://github.com/intel/dsa-perf-micros/blob/main/doc/sample_command_lines.rst and execute the command line below
+Enable a shared WQ with a single engine 
+
+``./scripts/setup_dsa.sh -d dsa0 -w1 -ms -e4``
+
+and execute the command line below
 
 ``perf stat -e dsa0/event=0x8,event_category=0x3/ -a ./src/dsa_perf_micros -n1 -K[1]@dsa0,1 -i0``
 
@@ -97,3 +101,20 @@ Number of successful completions can be measured as shown below, and is equal to
 
                  1      dsa0/event=0x8,event_category=0x3/
                  1      dsa0/event=0x20,event_category=0x4/
+
+## Filters
+
+DSA perfmon allows software to specify a set of filters that can be used to constrain the
+counting of selected events based on one or more conditions
+
+Enable a shared WQ with a single engine 
+
+``./scripts/setup_dsa.sh -d dsa0 -w1 -ms -e1``
+
+The command counts events from wq=0, tc=0, page size = 4k, engine 0.
+
+``perf stat -e dsa0/filter_wq=0x1,filter_tc=0x1,filter_sz=0x7,filter_eng=0x1,event=0x8,event_category=0x3/ -a ./src/dsa_perf_micros -n1 -K[1]@dsa0,0 -i0 -o3``
+
+``Performance counter stats for 'system wide':``  
+
+                 1      dsa0/filter_wq=0x1,filter_tc=0x1,filter_sz=0x7,filter_eng=0x1,event=0x8,event_category=0x3/      
