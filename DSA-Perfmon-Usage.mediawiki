@@ -22,17 +22,38 @@ CONFIG_INTEL_IDXD_PERFMON should be enabled in addition to the options needed to
  CONFIG_DMATEST=m
 </code>
 
-Once a DSA Shared WQ is enabled as described in https://github.com/intel/dsa-perf-micros/blob/main/doc/sample_command_lines.rst, 
-The command 
+Enable a shared WQ as described in https://github.com/intel/dsa-perf-micros/blob/main/doc/sample_command_lines.rst and execute the command line below
 
 <code>
  perf stat -e dsa0/event=0x8,event_category=0x3/ -a ./src/dsa_perf_micros -n1 -w1 -i0
 </code>
 
-show the output below, since the command line above executed a single descriptor.
+Since the command line above executed a single descriptor, the output of perf is as below
 
 <code>
 Performance counter stats for 'system wide':
 
                  1      dsa0/event=0x8,event_category=0x3/
 </code>
+
+== '''Operations/Sec Measurement''' ==
+
+With a shared WQ configured as mentioned below, run the command below
+
+<code>
+./src/dsa_perf_micros -jcf -i-1 -w1 -k0-1 -s4k -n32
+</code>
+
+In another terminal run the command below
+
+<code>
+perf stat -e dsa0/event=0x8,event_category=0x3/ -I 1000
+</code>
+
+The expected out is as below and corresponds to a memory copy bandwidth of 30 GB/s
+
+<code>
+#           time             counts unit events
+     1.001113602          7,564,075      dsa0/event=0x8,event_category=0x3/
+</code>
+
