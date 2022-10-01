@@ -116,6 +116,6 @@ The command counts events from wq=0, tc=0, transfer size=4k, engine=0 for event_
 ``perf stat -e dsa0/filter_wq=0x1,filter_tc=0x1,filter_sz=0x7,filter_eng=0x1,event=0x3,event_category=0x1/ -a ./src/dsa_perf_micros -n1 -K[1]@dsa0,0 -i0 -o3``
 
 ``Performance counter stats for 'system wide':``
- ``128      dsa0/filter_wq=0x1,filter_tc=0x2,filter_sz=0x8,filter_eng=0x1,event=0x1,event_category=0x1/``
+ ``128 dsa0/filter_wq=0x1,filter_tc=0x2,filter_sz=0x8,filter_eng=0x1,event=0x1,event_category=0x1/``
 
  An iteration count of 0 runs a single 4K descriptor (128 units of 32 bytes), hence a count of 128 is reported.
