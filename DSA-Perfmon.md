@@ -111,10 +111,10 @@ Enable a shared WQ with a single engine
 
 ``./scripts/setup_dsa.sh -d dsa0 -w1 -ms -e1``
 
-The command counts events from wq=0, tc=0, page size = 4k, engine 0.
+The command counts events from wq=0, tc=1, transfer size = 4k, engine 0.
 
-``perf stat -e dsa0/filter_wq=0x1,filter_tc=0x1,filter_sz=0x7,filter_eng=0x1,event=0x8,event_category=0x3/ -a ./src/dsa_perf_micros -n1 -K[1]@dsa0,0 -i0 -o3``
+``perf stat -e dsa0/filter_wq=0x1,filter_tc=0x2,filter_sz=0x8,filter_eng=0x1,event=0x1,event_category=0x3/ -a  -i 1000``
 
 ``Performance counter stats for 'system wide':``  
 
-                 1      dsa0/filter_wq=0x1,filter_tc=0x1,filter_sz=0x7,filter_eng=0x1,event=0x8,event_category=0x3/      
+                 
