@@ -53,12 +53,12 @@ With a shared WQ configured as mentioned below, run the command below
 
 In another terminal run the command below
 
-`perf stat -e dsa0/event=0x1,event_category=0x1/,dsa0/event=0x1,event_category=0x1/ -I 1000`
+`perf stat -e dsa0/event=0x1,event_category=0x1/ -I 1000`
 
 You should output similar to below.  
 ``time                 counts         unit events``  
 ``1.001032947        962,916,304      dsa0/event=0x1,event_category=0x1/``  
-``1.001032947        962,916,837      dsa0/event=0x1,event_category=0x1/``
+
 
 ## Page Faults
 
